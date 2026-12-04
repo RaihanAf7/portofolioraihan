@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portofolio Raihan Akhdan Fadhillah, mahasiswa Sistem Informasi dan web developer front-end.">
+<title>Raihan Akhdan Fadhillah — Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LATAR 3D ============ -->
+<canvas id="space" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+
+<!-- ============ DYNAMIC ISLAND NAV ============ -->
+<div id="dock">
+  <nav id="island" class="glass" aria-label="Navigasi utama">
+    <div class="row">
+      <a href="#home" class="brand">raihann<span class="grad">.dev</span></a>
+      <span class="now"><i class="dot"></i><b id="nowtxt">Home</b></span>
+      <button id="burger" class="ibtn" aria-label="Buka menu" aria-expanded="false">✦</button>
+    </div>
+    <div class="drawer"><div>
+      <div class="links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+        <a href="#projects">Projects</a><a href="#contact">Kontak</a>
+      </div>
+    </div></div>
+  </nav>
+</div>
+
+<main>
+<!-- ============ HOME ============ -->
+<section id="home" class="relative">
+  <div class="aurora"><i style="width:26rem;height:26rem;background:var(--a);top:-6rem;left:-8rem"></i><i style="width:22rem;height:22rem;background:var(--b);bottom:-4rem;right:-5rem;animation-delay:-5s"></i></div>
+  <div class="section grid md:grid-cols-2 gap-16 items-center" style="padding-top:8rem">
+    <div class="reveal order-2 md:order-1">
+      <span class="eyebrow">Portofolio</span>
+      <h1 class="font-extrabold mt-4" style="font-size:clamp(2.8rem,8vw,5.4rem);line-height:.98;letter-spacing:-.035em">Halo, saya<br><span class="outline">Raihan</span> Akhdan Fadhillah<span class="grad">.</span></h1>
+      <p class="mt-6 text-xl font-semibold"><span class="grad" id="typed"></span><span class="cursor"></span></p>
+      <p class="muted mt-4 text-lg max-w-md">Mahasiswa Sistem Informasi Universitas Pamulang Kota Serang yang membangun website cepat, rapi, dan berkarakter.</p>
+      <div class="flex flex-wrap gap-3 mt-8">
+        <a href="#projects" class="btn btn-p">Lihat Karya ↗</a>
+        <a href="#contact" class="btn btn-g">Tinggalkan Komentar</a>
+      </div>
+    </div>
+    <div class="reveal order-1 md:order-2 flex justify-center py-10">
+      <div class="frame">
+        <div class="orbit"></div>
+        <div class="ring"></div>
+        <!-- Foto profil -->
+        <div class="photo">
+          <img class="photo" src="fotoo.jpeg" alt="Foto Raihan">
+        </div>
+        <span class="chip3 glass" style="top:6%;left:-14%">🎓 S1 Sistem Informasi</span>
+        <span class="chip3 glass" style="top:46%;right:-18%;animation-delay:-2s">⚡ <b id="chipProj">1+</b> Proyek</span>
+        <span class="chip3 glass" style="bottom:4%;left:-6%;animation-delay:-3.5s">📍 Tangerang</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="section">
+  <div class="reveal"><span class="eyebrow">Tentang Saya</span><h2 class="title">Developer yang peduli pada <span class="grad">detail</span>.</h2></div>
+  <div class="grid md:grid-cols-6 gap-4 mt-12">
+    <div class="card p-8 md:col-span-4 reveal">
+      <p class="text-lg leading-relaxed">Saya Raihan Akhdan Fadhillah, mahasiswa semester 5 Sistem Informasi di Universitas Pamulang Kota Serang. Fokus saya adalah pengembangan web front-end dan desain antarmuka. Bagi saya, website yang baik harus indah, cepat, dan dapat diakses oleh semua orang.</p>
+      <p class="muted mt-4 leading-relaxed">Di luar perkuliahan, saya aktif di beberapa komunitas dan rutin membagikan catatan belajar di GitHub.</p>
+      <div class="flex flex-wrap gap-2 mt-6"><a class="tag" href="mailto:raihanakhdan75@email.com">raihanakhdan75@email.com</a><a class="tag" href="https://wa.me/6281359605430" target="_blank" rel="noopener">+62 813-5960-5430</a><span class="tag">Tangerang, ID</span></div>
+    </div>
+    <div class="card card-accent p-8 md:col-span-2 reveal">
+      <p class="text-sm font-bold opacity-80">Sedang dipelajari</p>
+      <p class="text-3xl font-extrabold mt-2 leading-tight">React, Node.js & Design System</p>
+    </div>
+    <!-- Angka mengikuti isi folder. data-count = nilai awal saat folder masih kosong -->
+    <div class="card p-6 md:col-span-2 reveal"><div class="text-5xl font-extrabold grad" data-count="0" data-source="gallery">0</div><p class="muted text-sm mt-1">Proyek selesai</p></div>
+    <div class="card p-6 md:col-span-2 reveal"><div class="text-5xl font-extrabold grad" data-count="3" data-source="pengalaman">0</div><p class="muted text-sm mt-1">Tahun belajar</p></div>
+    <div class="card p-6 md:col-span-2 reveal"><div class="text-5xl font-extrabold grad" data-count="0" data-source="sertifikat">0</div><p class="muted text-sm mt-1">Sertifikat & lomba</p></div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="section">
+  <div class="reveal"><span class="eyebrow">Kemampuan</span><h2 class="title">Skill yang saya <span class="grad">asah</span>.</h2></div>
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg"><stop offset="0" style="stop-color:var(--a)"/><stop offset="1" style="stop-color:var(--b)"/></linearGradient></defs></svg>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mt-12" id="rings"></div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="section">
+  <div class="reveal"><span class="eyebrow">Portofolio</span><h2 class="title">Karya <span class="grad">pilihan</span>.</h2></div>
+  <div class="flex flex-wrap gap-2.5 mt-8" id="filters">
+    <button class="filter active" data-f="all">Semua</button><button class="filter" data-f="web">Web</button><button class="filter" data-f="mobile">Mobile</button>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8" id="grid">
+    <article class="card proj reveal" data-c="web"><span class="num">01</span><h3 class="font-extrabold text-xl mt-auto">Website Sweet Memories</h3><p class="muted text-sm mt-2">Website pemesanan yang disiapkan untuk Bazzar BISFEST 2026 pada mata kuliah Kewirausahaan.</p><div class="flex gap-2 mt-4"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div></article>
+  </div>
+  <p class="muted text-sm mt-6" id="noproj" hidden>Belum ada proyek pada kategori ini.</p>
+</section>
+
+<!-- ============ FOLDER: SERTIFIKAT, PENGALAMAN, GALLERY ============ -->
+<section id="folders" class="section">
+  <div class="reveal"><span class="eyebrow">Arsip</span><h2 class="title">Buka <span class="grad">folder</span> saya.</h2>
+  <p class="muted mt-4 max-w-md">Klik folder untuk melihat isinya, lalu klik gambar untuk memperbesar.</p></div>
+  <!-- File permanen (opsional): isi data-files, pisahkan koma. Contoh: data-files="img/sertifikat1.png,img/sertifikat2.pdf" -->
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-16" id="folderGrid">
+    <div class="folder reveal" tabindex="0" role="button" data-key="sertifikat" data-title="Sertifikat" data-files="" aria-label="Buka folder Sertifikat">
+      <div class="fd-scene">
+        <div class="fd-back"></div>
+        <div class="fd-pics"></div>
+        <div class="fd-front glass"><span class="fd-count">0 berkas</span></div>
+      </div>
+      <h3 class="font-extrabold text-xl mt-5">Sertifikat</h3>
+      <p class="muted text-sm mt-1">Sertifikat pelatihan dan lomba</p>
+    </div>
+    <div class="folder reveal" tabindex="0" role="button" data-key="pengalaman" data-title="Pengalaman" data-files="" aria-label="Buka folder Pengalaman">
+      <div class="fd-scene">
+        <div class="fd-back"></div>
+        <div class="fd-pics"></div>
+        <div class="fd-front glass"><span class="fd-count">0 berkas</span></div>
+      </div>
+      <h3 class="font-extrabold text-xl mt-5">Pengalaman</h3>
+      <p class="muted text-sm mt-1">Dokumentasi organisasi dan kegiatan</p>
+    </div>
+    <div class="folder reveal" tabindex="0" role="button" data-key="gallery" data-title="Gallery" data-files="" aria-label="Buka folder Gallery">
+      <div class="fd-scene">
+        <div class="fd-back"></div>
+        <div class="fd-pics"></div>
+        <div class="fd-front glass"><span class="fd-count">0 berkas</span></div>
+      </div>
+      <h3 class="font-extrabold text-xl mt-5">Gallery</h3>
+      <p class="muted text-sm mt-1">Karya dan momen pilihan</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAK: KOMENTAR PUBLIK ============ -->
+<section id="contact" class="section">
+  <div class="grid md:grid-cols-2 gap-10">
+    <div class="reveal">
+      <span class="eyebrow">Kontak</span>
+      <h2 class="title">Tinggalkan <span class="grad">komentar</span> publik.</h2>
+      <p class="muted mt-5 leading-relaxed">Kesan, saran, atau sekadar sapaan. Komentar akan tampil untuk semua pengunjung secara langsung.</p>
+      <form id="form" class="card p-6 mt-8" novalidate>
+        <div class="flex gap-2 mb-4 flex-wrap" id="emos" aria-label="Pilih avatar"></div>
+        <input class="field" id="name" maxlength="30" placeholder="Nama kamu" aria-label="Nama">
+        <p class="err" id="e1"></p>
+        <textarea class="field mt-1" id="msg" rows="3" maxlength="280" placeholder="Tulis komentar…" aria-label="Komentar"></textarea>
+        <p class="err" id="e2"></p>
+        <button class="btn btn-p w-full justify-center mt-2" type="submit">Kirim Komentar ✦</button>
+      </form>
+      <p class="muted text-xs mt-3" id="cnote"></p>
+    </div>
+    <div class="reveal">
+      <div class="flex justify-between items-end mb-4"><h3 class="font-extrabold text-xl">Dinding komentar</h3><span class="muted text-sm" id="ccount">0 komentar</span></div>
+      <div id="clist" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="border-top:1px solid var(--line)">
+  <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm muted">
+    <p>© <span id="year"></span> Raihan Akhdan Fadhillah · Pemrograman Web 1</p>
+    <div class="flex flex-wrap justify-center gap-4"><a href="https://github.com/raihanaf75" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/RaihanAkhdanFadhillah" target="_blank" rel="noopener">LinkedIn</a><a href="https://instagram.com/rhnnadf_" target="_blank" rel="noopener">Instagram</a><button id="theme" class="underline">Ganti tema</button><button id="adminBtn" class="underline">Admin</button></div>
+  </div>
+</footer>
+
+<!-- ============ JENDELA FOLDER ============ -->
+<dialog id="fdlg" class="glass-dlg" aria-labelledby="ftitle">
+  <div class="fd-head">
+    <button id="fback" class="ibtn" aria-label="Kembali ke daftar file" hidden>←</button>
+    <h3 id="ftitle" class="font-extrabold text-xl"></h3>
+    <label class="btn btn-p fd-add" id="faddWrap" hidden><span id="faddText">+ Tambah file</span><input id="fadd" type="file" accept="image/png,image/jpeg,application/pdf,.pdf" multiple hidden></label>
+    <button id="fclose" class="ibtn" aria-label="Tutup">✕</button>
+  </div>
+  <div class="fd-body">
+    <div id="fgrid" class="fd-files"></div>
+    <div id="fview" class="fd-view" hidden>
+      <div class="zoom-stage" id="zstage"><img id="zimg" alt="" draggable="false"></div>
+      <div class="zoom-bar">
+        <button type="button" class="ibtn" id="zprev" aria-label="Sebelumnya">‹</button>
+        <button type="button" class="ibtn" id="zout" aria-label="Perkecil">−</button>
+        <button type="button" class="zlevel" id="zreset" aria-label="Ukuran awal">100%</button>
+        <button type="button" class="ibtn" id="zin" aria-label="Perbesar">+</button>
+        <button type="button" class="ibtn" id="znext" aria-label="Berikutnya">›</button>
+      </div>
+      <p class="muted text-xs" id="zname"></p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ LOGIN ADMIN ============ -->
+<dialog id="adlg" class="glass-dlg" aria-labelledby="atitle">
+  <form id="aform" class="p-6">
+    <h3 id="atitle" class="font-extrabold text-xl mb-4">Login Admin</h3>
+    <input class="field" id="aemail" type="email" placeholder="Email admin" aria-label="Email admin" autocomplete="username" required>
+    <input class="field mt-3" id="apass" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+    <p class="err" id="aerr"></p>
+    <div class="flex gap-3 justify-end mt-2">
+      <button type="button" class="btn btn-g" id="acancel">Batal</button>
+      <button type="submit" class="btn btn-p">Masuk</button>
+    </div>
+  </form>
+</dialog>
+
+<button id="top" class="ibtn glass" aria-label="Ke atas">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
