@@ -681,3 +681,207 @@ $('#aform').onsubmit = async e => {
     card.addEventListener('pointerleave', () => (card.style.transform = ''));
   });
 })();
+
+/* =========================================================
+   15. ANIMASI TAMBAHAN & OPTIMASI
+   (hanya ditambahkan di bagian paling bawah, kode di atas tidak diubah)
+   ========================================================= */
+(() => {
+  const root = document.documentElement;
+  const canHover = matchMedia('(hover:hover)').matches;
+
+  // Perangkat lemah / mode hemat data -> animasi berat dimatikan
+  const xLite = !!(navigator.connection && navigator.connection.saveData)
+    || (navigator.hardwareConcurrency || 8) <= 2
+    || (navigator.deviceMemory || 8) <= 2;
+  if (xLite) root.classList.add('x-lite');
+
+  /* ---- A. Jeda animasi saat tab tidak aktif atau bagian di luar layar ---- */
+  document.addEventListener('visibilitychange', () => root.classList.toggle('x-hidden', document.hidden));
+  const offIO = new IntersectionObserver(
+    list => list.forEach(e => e.target.classList.toggle('x-off', !e.isIntersecting)),
+    { rootMargin: '120px' }
+  );
+  ['#home', '.marquee', '#folderGrid', '#about'].forEach(sel => { const el = $(sel); if (el) offIO.observe(el); });
+
+  /* ---- B. Gambar folder didecode di luar thread utama ---- */
+  const asyncImg = node => {
+    if (node.nodeType !== 1) return;
+    (node.tagName === 'IMG' ? [node] : [...node.querySelectorAll('img')]).forEach(i => { i.decoding = 'async'; });
+  };
+  const imgObs = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(asyncImg)));
+  ['#folderGrid', '#fgrid'].forEach(sel => { const el = $(sel); if (el) imgObs.observe(el, { childList: true, subtree: true }); });
+  $$('#folderGrid img, #fgrid img').forEach(asyncImg);
+
+  /* ---- C. Bar progres scroll + parallax aurora (satu rAF, tanpa layout thrash) ---- */
+  if (!reduceMotion) {
+    const bar = mk('div');
+    bar.id = 'x-prog';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.append(bar);
+    const aurora = $('.aurora');
+    let maxScroll = 1, ticking = false;
+    const measure = () => { maxScroll = Math.max(1, root.scrollHeight - innerHeight); };
+    const paint = () => {
+      ticking = false;
+      const y = scrollY;
+      bar.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
+      if (aurora && y < innerHeight * 1.5) aurora.style.transform = `translate3d(0,${(y * .18).toFixed(1)}px,0)`;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    addEventListener('resize', measure);
+    new ResizeObserver(measure).observe(document.body);
+    measure();
+    paint();
+  }
+
+  /* ---- D. Teks section aktif di island berganti dengan transisi ---- */
+  const nowTxt = $('#nowtxt');
+  if (nowTxt && !reduceMotion) {
+    new MutationObserver(() => nowTxt.animate(
+      [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 350, easing: 'cubic-bezier(.2,.8,.2,1)' }
+    )).observe(nowTxt, { childList: true });
+  }
+
+  /* ---- E. Angka persen skill naik dari 0 ---- */
+  if (!reduceMotion) {
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    const pctIO = new IntersectionObserver(list => list.forEach(e => {
+      if (!e.isIntersecting) return;
+      pctIO.unobserve(e.target);
+      const label = $('b', e.target), target = +label.dataset.t || 0, start = performance.now();
+      const tick = now => {
+        const t = Math.min(1, (now - start) / 1400);
+        label.textContent = Math.round(target * easeOut(t)) + '%';
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: .4 });
+    $$('#rings .card').forEach(card => {
+      const label = $('b', card);
+      if (!label) return;
+      label.dataset.t = parseInt(label.textContent) || 0;
+      label.textContent = '0%';
+      pctIO.observe(card);
+    });
+  }
+
+  /* ---- F. Kartu proyek muncul ulang saat filter diganti ---- */
+  const filters = $('#filters');
+  if (filters && !reduceMotion) {
+    filters.addEventListener('click', e => {
+      if (!e.target.closest('.filter')) return;
+      $$('.proj:not(.hide)').forEach((p, i) => p.animate(
+        [{ opacity: 0, transform: 'translateY(18px) scale(.95)' }, { opacity: 1, transform: 'none' }],
+        { duration: 450, delay: i * 60, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }
+      ));
+    });
+  }
+
+  /* ---- G. Riak (ripple) pada tombol ---- */
+  if (!reduceMotion) {
+    document.addEventListener('pointerdown', e => {
+      const el = e.target.closest('.btn, .filter');
+      if (!el) return;
+      const r = el.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2;
+      const rip = mk('span', 'x-rip');
+      rip.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+      el.append(rip);
+      setTimeout(() => rip.remove(), 650);
+    }, { passive: true });
+  }
+
+  /* ---- H. Hero: foto miring 3D mengikuti kursor + tombol magnetik (hanya desktop) ---- */
+  const home = $('#home'), frame = $('.frame');
+  if (home && frame && canHover && !reduceMotion && !xLite) {
+    let nx = 0, ny = 0, raf = 0;
+    const apply = () => {
+      raf = 0;
+      frame.style.setProperty('--px', nx.toFixed(3));
+      frame.style.setProperty('--py', ny.toFixed(3));
+      frame.style.transform = `perspective(900px) rotateX(${(-ny * 7).toFixed(2)}deg) rotateY(${(nx * 9).toFixed(2)}deg)`;
+    };
+    home.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      nx = (e.clientX / innerWidth - .5) * 2;
+      ny = (e.clientY / innerHeight - .5) * 2;
+      if (!raf) raf = requestAnimationFrame(apply);
+    }, { passive: true });
+    home.addEventListener('pointerleave', () => { nx = ny = 0; if (!raf) raf = requestAnimationFrame(apply); });
+
+    $$('#home .btn').forEach(btn => {
+      btn.addEventListener('pointermove', e => {
+        const r = btn.getBoundingClientRect();
+        btn.style.translate = `${((e.clientX - r.left - r.width / 2) * .22).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px`;
+      });
+      btn.addEventListener('pointerleave', () => (btn.style.translate = ''));
+    });
+  }
+
+  /* ---- I. Bola partikel 3D benar-benar berputar (versi hemat) ----
+     Dibanding menggambar 500 titik satu per satu, di sini titik dikelompokkan per tingkat
+     transparansi (6 draw call), dibatasi 30 fps, dan berhenti saat tab/dialog tidak terlihat. */
+  const cv = $('#space');
+  if (cv && !reduceMotion && !xLite) {
+    const ctx = cv.getContext('2d');
+    const N = innerWidth < 640 ? 150 : 280, BUCKETS = 6;
+    const X = new Float32Array(N), Y = new Float32Array(N), Z = new Float32Array(N);
+    const SX = new Float32Array(N), SY = new Float32Array(N), SR = new Float32Array(N), SB = new Uint8Array(N);
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = i * 2.39996;
+      X[i] = Math.cos(t) * r; Y[i] = y; Z[i] = Math.sin(t) * r;
+    }
+    const fdlg = $('#fdlg'), adlg = $('#adlg');
+    let color = '#38a8ff', angle = 0, tilt = 0, last = 0, ox = 0, oy = 0, tox = 0, toy = 0, raf = 0;
+    const readColor = () => { color = getComputedStyle(root).getPropertyValue('--a').trim() || color; };
+    readColor();
+    new MutationObserver(readColor).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColor);
+    if (canHover) addEventListener('pointermove', e => {
+      tox = (e.clientX / innerWidth - .5) * -40;
+      toy = (e.clientY / innerHeight - .5) * -40;
+    }, { passive: true });
+
+    const frameFn = now => {
+      raf = requestAnimationFrame(frameFn);
+      const dt = now - last;
+      if (dt < 32) return;                      // maks. ~30 fps
+      last = now;
+      if (fdlg.open || adlg.open) return;       // halaman tertutup dialog: tidak perlu menggambar
+      angle += Math.min(dt, 100) * .00016;
+      tilt += (scrollY * .0004 - tilt) * .1;
+      ox += (tox - ox) * .06; oy += (toy - oy) * .06;
+
+      const w = innerWidth, h = innerHeight, k = cv.width / w;
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const R = Math.min(w, h) * .55, cx = w / 2 + ox, cy = h / 2 + oy;
+      const ca = Math.cos(angle), sa = Math.sin(angle), ct = Math.cos(tilt), st = Math.sin(tilt);
+      for (let i = 0; i < N; i++) {
+        const x1 = X[i] * ca - Z[i] * sa, z1 = X[i] * sa + Z[i] * ca;
+        const y1 = Y[i] * ct - z1 * st, z2 = Y[i] * st + z1 * ct;
+        const p = 2.6 / (2.6 - z2);
+        SX[i] = cx + x1 * R * p; SY[i] = cy + y1 * R * p; SR[i] = 1.3 * p;
+        SB[i] = Math.min(BUCKETS - 1, ((z2 + 1) * .5 * BUCKETS) | 0);
+      }
+      ctx.fillStyle = color;
+      for (let b = 0; b < BUCKETS; b++) {
+        ctx.globalAlpha = .1 + ((b + .5) / BUCKETS) * .4;
+        ctx.beginPath();
+        for (let i = 0; i < N; i++) {
+          if (SB[i] !== b) continue;
+          ctx.moveTo(SX[i] + SR[i], SY[i]);
+          ctx.arc(SX[i], SY[i], SR[i], 0, 6.2832);
+        }
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else if (!raf) { last = 0; raf = requestAnimationFrame(frameFn); }
+    });
+    raf = requestAnimationFrame(frameFn);
+  }
+})();
