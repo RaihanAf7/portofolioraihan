@@ -379,3 +379,6 @@ footer a:hover,footer button:hover{color:var(--a);transform:translateY(-2px)}
 
 /* kolom kiri hero: yang beranimasi adalah isinya satu per satu, bukan wadahnya */
 #home .grid>.reveal:first-child.in{animation:none}
+
+/* perbaikan: kartu "Sedang dipelajari" tertimpa latar gelap dari MODE RINGAN */
+.card.card-accent{background:linear-gradient(135deg,var(--a),var(--b));color:var(--onA)}
